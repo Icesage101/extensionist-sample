@@ -3,552 +3,458 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Extensionist · Love is in the Hair | Battersea, London</title>
-<meta name="description" content="London's leading hair extensions specialist salon in Battersea. Pre-bonded, nano ring, tape, cold fusion and mesh systems. Every price includes fitting, cutting and styling. Book a consultation.">
+<title>The Extensionist · Hair Extensions, Battersea London</title>
+<meta name="description" content="The Extensionist, London's leading hair extensions specialist salon in Battersea. Pre-bonded, nano ring, tape, cold fusion, mesh systems, clip-in and wedding hair. Book a consultation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --blush:#F7E8EC; --rose:#EFD3DE; --plum:#3D1E33; --plum-deep:#2A1222;
-  --cream:#FBF6F1; --ink:#2A1222; --accent:#B04A6B;
-  --ease:cubic-bezier(0.22,1,0.36,1);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--blush);color:var(--ink);font-family:'Jost',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:#fff}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-.serif{font-family:'Playfair Display',serif}
-.label{font-size:11px;letter-spacing:0.24em;text-transform:uppercase;font-weight:600}
+  :root{
+    --blush:#f7e6e1;
+    --blush-soft:#fbf1ed;
+    --rose:#e9c4bc;
+    --plum:#3a1c30;
+    --plum-deep:#2a1222;
+    --plum-soft:#5a3350;
+    --cream:#fdf8f5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--plum-deep);
+    color:var(--plum);
+    overflow:hidden;
+  }
+  /* ---------- the deck ---------- */
+  .deck{
+    height:100vh;
+    height:100dvh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+  }
+  .deck::-webkit-scrollbar{display:none;}
+  .slide{
+    position:relative;
+    height:100vh;
+    height:100dvh;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    overflow:hidden;
+    display:flex;
+  }
+  .slide img.bg{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+  /* Ken Burns settle, only when JS marks a slide active */
+  .js .slide img.bg{transform:scale(1.1);}
+  .js .slide.active img.bg{animation:kenburns 7s ease-out forwards;}
+  @keyframes kenburns{from{transform:scale(1.1);}to{transform:scale(1.02);}}
+  /* titles rise as a slide becomes active */
+  .js .rise{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.3,1);}
+  .js .slide.active .rise{opacity:1;transform:translateY(0);}
+  .js .slide.active .rise.d1{transition-delay:.10s;}
+  .js .slide.active .rise.d2{transition-delay:.24s;}
+  .js .slide.active .rise.d3{transition-delay:.38s;}
 
-/* Preloader */
-#loader{position:fixed;inset:0;z-index:200;background:var(--plum-deep);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-#loader .word{font-family:'Playfair Display',serif;font-size:clamp(38px,8vw,84px);font-weight:560;line-height:1;text-align:center}
-#loader .word em{font-style:italic;color:#E9A8BE}
-#loader .bar{width:min(280px,60vw);height:1px;background:rgba(251,246,241,0.25);overflow:hidden}
-#loader .bar i{display:block;height:100%;width:0%;background:var(--cream)}
-#loader .pct{font-size:12px;letter-spacing:0.3em;font-weight:600}
+  .kicker{
+    font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;
+  }
+  h1,h2{font-family:'Playfair Display',serif;font-weight:500;line-height:1.04;}
+  h1{font-size:clamp(3rem,9vw,6.8rem);}
+  h2{font-size:clamp(2.4rem,6.4vw,4.6rem);}
+  h2 em, h1 em{font-style:italic;}
+  .line{font-size:clamp(1rem,1.6vw,1.2rem);font-weight:300;line-height:1.55;max-width:34ch;}
+  .note{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.75;}
 
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,54px);color:var(--ink)}
-nav .brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:640;letter-spacing:0.02em}
-nav .brand em{font-style:italic;color:var(--accent)}
-nav .links{display:flex;gap:32px}
-nav .links a{font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;position:relative}
-nav .links a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 0.45s var(--ease)}
-nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
-#burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:6px;padding:6px}
-#burger i{display:block;width:26px;height:2px;background:var(--ink)}
-@media(max-width:720px){nav .links{display:none}#burger{display:flex}}
-#mobileMenu{position:fixed;inset:0;z-index:150;background:var(--plum-deep);color:var(--cream);display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px}
-#mobileMenu.open{display:flex}
-#mobileMenu a{font-family:'Playfair Display',serif;font-size:36px}
-#mobileMenu .close{position:absolute;top:22px;right:26px;background:none;border:0;color:var(--cream);font-size:15px;letter-spacing:0.2em;cursor:pointer}
+  /* cover */
+  .cover{align-items:flex-end;}
+  .cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,18,34,.78) 0%,rgba(42,18,34,.18) 46%,rgba(42,18,34,.08) 100%);}
+  .cover .inner{position:relative;z-index:2;color:var(--cream);padding:clamp(1.4rem,5vw,4rem);width:100%;}
+  .cover .kicker{color:var(--rose);}
+  .cover .line{color:#f3e2dc;}
+  .cover .scrolldown{margin-top:1.6rem;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);}
 
-/* Hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr 0.95fr;position:relative;overflow:hidden}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:130px clamp(20px,4vw,54px) 70px;position:relative;z-index:3}
-.ghost{position:absolute;top:46%;left:-2%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(120px,24vw,340px);line-height:0.85;color:transparent;-webkit-text-stroke:1.5px rgba(61,30,51,0.14);white-space:nowrap;pointer-events:none;user-select:none;z-index:1}
-.hero h1{font-family:'Playfair Display',serif;font-weight:520;font-size:clamp(54px,8.6vw,124px);line-height:1.0;position:relative;z-index:3}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line>span{display:inline-block}
-.hero h1 em{font-style:italic;font-weight:460;color:var(--accent)}
-.hero-sub{margin-top:26px;font-size:17px;line-height:1.6;max-width:42ch;opacity:0.8;position:relative;z-index:3}
-.hero-actions{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:3}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--plum);color:var(--cream);padding:16px 30px;border-radius:100px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;position:relative;overflow:hidden;transition:transform 150ms ease-out;border:0;cursor:pointer}
-.btn:active{transform:scale(0.96)}
-.btn::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.35),transparent);transform:skewX(-20deg);transition:left 0.6s var(--ease)}
-.btn:hover::before{left:130%}
-.btn.ghost-btn{background:transparent;color:var(--plum);border:1px solid rgba(61,30,51,0.4)}
-.hero-meta{margin-top:52px;display:flex;gap:38px;flex-wrap:wrap;position:relative;z-index:3}
-.hero-meta .m .v{font-family:'Playfair Display',serif;font-size:30px;font-weight:600}
-.hero-meta .m .c{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;opacity:0.55;margin-top:4px}
-.hero-right{position:relative;min-height:52vh}
-.hero-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-badge{position:absolute;z-index:5;left:22px;bottom:22px;background:var(--cream);border-radius:18px;padding:14px 20px;box-shadow:0 18px 40px -16px rgba(42,18,34,0.4)}
-.hero-badge .b1{font-family:'Playfair Display',serif;font-size:19px;font-weight:600}
-.hero-badge .b2{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;opacity:0.6;margin-top:2px}
+  /* split method slides */
+  .split{flex-direction:row;background:var(--blush-soft);}
+  .split .photo{position:relative;flex:0 0 52%;overflow:hidden;}
+  .split .photo img.bg{position:absolute;}
+  .split .text{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(1.4rem,5vw,4.5rem);gap:1.1rem;
+  }
+  .split.flip{flex-direction:row-reverse;background:var(--blush);}
+  .split .kicker{color:var(--plum-soft);}
+  .split h2{color:var(--plum);}
+  .split .line{color:#57324c;}
+  .split .note{color:var(--plum-soft);}
+  .chapnum{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:1rem;color:var(--plum-soft);
+  }
 
-/* Marquee */
-.marquee{background:var(--plum);color:var(--cream);overflow:hidden;padding:17px 0;transform:rotate(-1.1deg) scale(1.02)}
-.marquee-track{display:flex;width:max-content;white-space:nowrap;font-family:'Playfair Display',serif;font-size:clamp(19px,2.8vw,30px);font-weight:520}
-.marquee-track span{padding:0 24px}
-.marquee-track em{font-style:italic;color:#E9A8BE}
+  /* full-bleed statement slides */
+  .full{align-items:flex-end;}
+  .full .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,18,34,.8),rgba(42,18,34,.05) 55%);}
+  .full .inner{position:relative;z-index:2;color:var(--cream);padding:clamp(1.4rem,5vw,4rem);max-width:720px;}
+  .full .kicker{color:var(--rose);}
+  .full .line{color:#f3e2dc;}
+  .full .note{color:var(--rose);}
 
-/* Journey (pinned) */
-.journey{position:relative;transition:none}
-.journey-pin{min-height:100svh;display:grid;grid-template-columns:0.95fr 1.05fr;align-items:center;gap:clamp(24px,5vw,76px);padding:110px clamp(20px,4vw,54px)}
-@media(max-width:860px){.journey-pin{grid-template-columns:1fr;padding-top:90px}}
-.j-visual{position:relative;aspect-ratio:4/5;max-height:74vh;width:100%}
-.j-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;opacity:0}
-.j-visual img:first-child{opacity:1}
-.j-tag{position:absolute;bottom:18px;left:18px;z-index:4;background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:100px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700}
-.j-copy .act-no{font-size:12px;letter-spacing:0.26em;font-weight:700;text-transform:uppercase;opacity:0.55}
-.j-copy h2{font-family:'Playfair Display',serif;font-size:clamp(46px,7.4vw,96px);font-weight:540;line-height:1.0;margin:16px 0 18px}
-.j-copy h2 em{font-style:italic;font-weight:450;color:var(--accent)}
-.j-copy p{max-width:40ch;font-size:16.5px;line-height:1.65;opacity:0.82}
-.j-progress{display:flex;gap:8px;margin-top:34px}
-.j-progress i{display:block;width:52px;height:3px;border-radius:3px;background:currentColor;opacity:0.18}
-.j-progress i.on{opacity:1}
-.journey.dark{color:var(--cream)}
-.journey.dark .j-copy h2 em{color:#E9A8BE}
+  /* salon slide */
+  .salon{background:var(--plum);color:var(--cream);}
+  .salon .text .kicker{color:var(--rose);}
+  .salon .text h2{color:var(--cream);}
+  .salon .text .line{color:#ecd9d3;}
+  .salon .text .note{color:var(--rose);}
+  .salon .chapnum{color:var(--rose);}
 
-/* Methods */
-.methods{padding:clamp(100px,13vw,160px) clamp(20px,4vw,54px);background:var(--cream)}
-.methods .label{color:var(--accent)}
-.methods h2{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,88px);font-weight:520;line-height:1.04;margin-top:18px;max-width:16ch}
-.methods h2 em{font-style:italic;font-weight:450;color:var(--accent)}
-.methods-sub{margin-top:16px;font-size:16px;line-height:1.6;opacity:0.75;max-width:56ch}
-.m-list{margin-top:clamp(40px,6vw,64px);border-top:1px solid rgba(42,18,34,0.14)}
-.m-row{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:24px 6px;border-bottom:1px solid rgba(42,18,34,0.14);transition:background 0.3s}
-.m-row:hover{background:rgba(247,232,236,0.65)}
-.m-row .no{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--accent)}
-.m-row h3{font-family:'Playfair Display',serif;font-size:clamp(23px,3vw,32px);font-weight:560}
-.m-row p{font-size:14.5px;line-height:1.55;opacity:0.68;max-width:52ch;margin-top:3px}
-.m-row .price{font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;opacity:0.55;margin-top:7px}
-.m-pick{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.pick-btn{background:var(--plum);color:var(--cream);border:0;padding:13px 24px;border-radius:100px;font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:transform 150ms ease-out,background 0.3s;white-space:nowrap}
-.pick-btn:active{transform:scale(0.96)}
-.pick-btn.picked{background:var(--accent)}
-@media(max-width:640px){.m-row{grid-template-columns:40px 1fr}.m-pick{grid-column:2;align-items:flex-start}}
+  /* booking slide */
+  .booking{background:var(--blush-soft);}
+  .booking .photo{position:relative;flex:0 0 38%;overflow:hidden;}
+  .booking .formwrap{
+    flex:1;overflow-y:auto;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(1.2rem,4vw,3.5rem);gap:.9rem;
+  }
+  .booking h2{font-size:clamp(2rem,4.6vw,3.4rem);}
+  form{display:flex;flex-direction:column;gap:.7rem;max-width:520px;}
+  label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--plum-soft);}
+  input,select,textarea{
+    font-family:'Jost',sans-serif;font-size:1rem;font-weight:300;color:var(--plum);
+    background:#fff;border:1px solid var(--rose);border-radius:2px;
+    padding:.72rem .85rem;width:100%;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--plum-soft);outline-offset:1px;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+  .btn{
+    margin-top:.4rem;background:var(--plum);color:var(--cream);border:none;cursor:pointer;
+    font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;
+    padding:1rem 1.4rem;transition:background .3s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--plum-soft);}
+  .btn:active{transform:scale(.97);}
+  .confirm{display:none;max-width:520px;}
+  .confirm.show{display:block;}
+  .confirm .ref{
+    font-family:'Playfair Display',serif;font-style:italic;font-size:1.6rem;color:var(--plum);
+  }
+  .credit{font-size:.75rem;letter-spacing:.12em;color:var(--plum-soft);margin-top:1rem;}
+  .credit a{color:inherit;}
 
-/* Parallax band + salon facts */
-.band{height:56vh;overflow:hidden;position:relative}
-.band img{width:100%;height:130%;object-fit:cover;position:absolute;left:0;top:-15%}
-.band .band-cap{position:absolute;left:clamp(20px,4vw,54px);bottom:26px;color:#fff;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3.4vw,38px);text-shadow:0 2px 24px rgba(0,0,0,0.45)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:clamp(60px,8vw,90px) clamp(20px,4vw,54px);background:var(--cream)}
-@media(max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
-.facts .f .v{font-family:'Playfair Display',serif;font-size:clamp(34px,4.4vw,54px);font-weight:580;line-height:1}
-.facts .f .v em{font-style:italic;color:var(--accent)}
-.facts .f .c{margin-top:8px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;opacity:0.6;line-height:1.5}
+  /* fixed furniture */
+  .dots{
+    position:fixed;right:clamp(.7rem,2vw,1.4rem);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:.65rem;z-index:50;
+  }
+  .dots button{
+    width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.9);
+    background:rgba(255,255,255,.25);cursor:pointer;padding:0;
+    box-shadow:0 0 0 1px rgba(58,28,48,.25);
+    transition:background .3s ease,transform .3s ease;
+  }
+  .dots button.on{background:#fff;transform:scale(1.35);}
+  .counter{
+    position:fixed;left:clamp(.9rem,2.4vw,1.8rem);bottom:1.1rem;z-index:50;
+    font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;
+    color:#fff;text-shadow:0 1px 10px rgba(42,18,34,.65);letter-spacing:.06em;
+  }
+  .brandmark{
+    position:fixed;left:clamp(.9rem,2.4vw,1.8rem);top:1rem;z-index:50;
+    font-family:'Playfair Display',serif;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;text-shadow:0 1px 10px rgba(42,18,34,.65);
+  }
 
-/* FAQ */
-.faq{padding:clamp(90px,12vw,150px) clamp(20px,4vw,54px);background:var(--blush)}
-.faq h2{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,72px);font-weight:520}
-.faq h2 em{font-style:italic;color:var(--accent)}
-.faq-list{margin-top:44px;border-top:1px solid rgba(42,18,34,0.16);max-width:860px}
-details{border-bottom:1px solid rgba(42,18,34,0.16)}
-summary{list-style:none;cursor:pointer;padding:22px 4px;font-family:'Playfair Display',serif;font-size:clamp(19px,2.4vw,25px);font-weight:560;display:flex;justify-content:space-between;align-items:center;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary .plus{font-family:'Jost',sans-serif;font-size:24px;font-weight:300;transition:transform 0.35s var(--ease)}
-details[open ] .plus{transform:rotate(45deg)}
-details .ans{overflow:hidden}
-details .ans p{padding:0 4px 24px;font-size:15.5px;line-height:1.65;opacity:0.78;max-width:62ch}
-
-/* Booking bar + sheet */
-#bookbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);z-index:120;background:var(--plum-deep);color:var(--cream);border-radius:100px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:20px;box-shadow:0 24px 50px -18px rgba(42,18,34,0.6);max-width:calc(100vw - 32px)}
-#bookbar .b-info{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bookbar .b-info b{font-family:'Playfair Display',serif;font-size:18px;font-style:italic}
-#bookbar button{background:var(--cream);color:var(--plum-deep);border:0;padding:13px 24px;border-radius:100px;font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:700;cursor:pointer;white-space:nowrap}
-#bookbar button:active{transform:scale(0.96)}
-#overlay{position:fixed;inset:0;z-index:150;background:rgba(42,18,34,0.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
-#overlay.open{display:flex}
-.sheet{background:var(--cream);width:min(560px,100%);max-height:92svh;overflow:auto;border-radius:28px 28px 0 0;padding:34px clamp(22px,5vw,40px) 40px}
-.sheet h3{font-family:'Playfair Display',serif;font-size:33px;font-weight:560}
-.sheet h3 em{font-style:italic;color:var(--accent)}
-.sheet .s-sub{font-size:14.5px;opacity:0.72;margin-top:7px;line-height:1.55}
-.sheet label{display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;margin:18px 0 8px;opacity:0.7}
-.sheet input,.sheet select,.sheet textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(42,18,34,0.22);background:#fff;font-family:'Jost',sans-serif;font-size:15.5px;color:var(--ink)}
-.sheet .confirm{width:100%;margin-top:26px;background:var(--accent);color:#fff;border:0;padding:17px;border-radius:100px;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;cursor:pointer}
-.sheet .confirm:active{transform:scale(0.97)}
-.sheet .cancel{width:100%;margin-top:10px;background:transparent;border:0;padding:10px;font-size:13.5px;font-weight:600;cursor:pointer;opacity:0.65}
-#confirmBox{display:none;text-align:center;padding:14px 0 4px}
-#confirmBox .tick{width:70px;height:70px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px}
-#confirmBox h4{font-family:'Playfair Display',serif;font-size:30px;font-weight:560}
-#confirmBox p{font-size:15px;line-height:1.65;opacity:0.78;margin-top:10px}
-#confirmBox .ref{font-weight:700;letter-spacing:0.13em}
-
-/* Footer */
-footer{background:var(--plum-deep);color:var(--cream);padding:clamp(90px,12vw,140px) clamp(20px,4vw,54px) 0;border-radius:34px 34px 0 0}
-footer h2{font-family:'Playfair Display',serif;font-size:clamp(40px,7.4vw,96px);font-weight:520;line-height:1.03;max-width:15ch}
-footer h2 em{font-style:italic;color:#E9A8BE}
-.f-row{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:50px;padding-bottom:64px}
-.f-row .cell{min-width:200px}
-.f-row .cap{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;opacity:0.55;margin-bottom:10px}
-.f-row .val{font-size:16.5px;line-height:1.6}
-.big-word{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(52px,11.5vw,178px);line-height:0.85;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(251,246,241,0.35);user-select:none;padding-bottom:24px;white-space:nowrap}
-.credit{text-align:center;padding:0 20px 30px;font-size:12px;letter-spacing:0.13em;text-transform:uppercase;opacity:0.55}
+  @media (max-width:760px){
+    .split,.split.flip{flex-direction:column;}
+    .split .photo{flex:0 0 44%;}
+    .booking{flex-direction:column;}
+    .booking .photo{display:none;}
+    .twocol{grid-template-columns:1fr;}
+    .dots{right:.55rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .deck{scroll-behavior:auto;}
+    .js .slide img.bg{transform:none;}
+    .js .slide.active img.bg{animation:none;}
+    .js .rise{opacity:1;transform:none;transition:none;}
+  }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<div id="loader" aria-hidden="true">
-  <div class="word">The <em>Extensionist</em></div>
-  <div class="bar"><i id="loadbar"></i></div>
-  <div class="pct"><span id="loadpct">0</span>%</div>
-</div>
+<div class="brandmark">The Extensionist</div>
+<div class="counter" id="counter">01 / 09</div>
+<nav class="dots" id="dots" aria-label="Chapters"></nav>
 
-<nav>
-  <a class="brand" href="#">The <em>Extensionist</em></a>
-  <div class="links">
-    <a href="#journey">The journey</a>
-    <a href="#methods">Methods</a>
-    <a href="#faq">Questions</a>
-    <a href="#visit">Visit</a>
-  </div>
-  <button id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
-</nav>
-<div id="mobileMenu">
-  <button class="close" id="menuClose">CLOSE</button>
-  <a href="#journey">The journey</a>
-  <a href="#methods">Methods</a>
-  <a href="#faq">Questions</a>
-  <a href="#visit">Visit</a>
-</div>
+<main class="deck" id="deck">
 
-<header class="hero">
-  <div class="hero-left">
-    <div class="ghost" aria-hidden="true">LENGTH</div>
-    <span class="label" style="color:var(--accent)">London's leading hair extensions specialist salon</span>
-    <h1>
-      <span class="line"><span>Love is</span></span>
-      <span class="line"><span>in the <em>Hair.</em></span></span>
-    </h1>
-    <p class="hero-sub">Premium virgin hair, ethically sourced and matched to yours strand by strand. Every method includes the fitting, the cut and the styling, so you leave with the finished look, not half of it.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#methods">Explore the methods</a>
-      <a class="btn ghost-btn" href="#journey">See the journey</a>
+  <!-- 01 · Cover -->
+  <section class="slide cover" data-title="Cover">
+    <img class="bg" src="https://static.wixstatic.com/media/84b434_afe57d65ecf54561b5bf784040337781~mv2.png/v1/fill/w_1600,h_1150,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/theextensionistfrontpage.png" alt="Inside The Extensionist salon, Battersea">
+    <div class="shade"></div>
+    <div class="inner">
+      <p class="kicker rise">Battersea · London</p>
+      <h1 class="rise d1">Love is in<br>the <em>Hair</em></h1>
+      <p class="line rise d2">London's leading hair extensions specialist salon. One method at a time, fitted by specialists.</p>
+      <p class="scrolldown rise d3">Scroll the lookbook ↓</p>
     </div>
-    <div class="hero-meta">
-      <div class="m"><div class="v">10 yrs</div><div class="c">In Battersea</div></div>
-      <div class="m"><div class="v">9</div><div class="c">Methods, one salon</div></div>
-      <div class="m"><div class="v">Same day</div><div class="c">Application possible</div></div>
+  </section>
+
+  <!-- 02 · Pre-Bonded -->
+  <section class="slide split" data-title="Pre-Bonded">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_2086b2ab25804305a31268ad6765a2ce~mv2.jpg/v1/fill/w_1400,h_1150,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/PHOTO-2024-11-14-12-48-24%203_edited_edited.jpg" alt="Pre-bonded hair extensions being fitted">
     </div>
-  </div>
-  <div class="hero-right">
-    <img id="heroImg" src="https://static.wixstatic.com/media/84b434_e6ac1a2637a840d38a4a8f57e1b5e2b1~mv2.jpg/v1/fill/w_980,h_1225,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5B6B8C6A-E07F-4457-9837-04EA650006A1_JPG.jpg" alt="Long finished hair at The Extensionist, Battersea">
-    <div class="hero-badge">
-      <div class="b1">Battersea flagship</div>
-      <div class="b2">78 York Road, SW11 3QD</div>
+    <div class="text">
+      <p class="chapnum rise">Chapter 02</p>
+      <p class="kicker rise">The Method</p>
+      <h2 class="rise d1">Pre-<em>Bonded</em></h2>
+      <p class="line rise d2">Keratin bonds fitted strand by strand, for the most discreet and longest wearing finish we offer.</p>
+      <p class="note rise d3">Fitting, cutting and styling included · Confirm price at consultation</p>
     </div>
-  </div>
-</header>
+  </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="mtrack">
-    <span>Pre-Bonded</span><span>·</span><span><em>Nano Ring</em></span><span>·</span>
-    <span>Seamless Tape</span><span>·</span><span><em>Cold Fusion</em></span><span>·</span>
-    <span>V-Light</span><span>·</span><span><em>Mesh Systems</em></span><span>·</span>
-    <span>Clip-In</span><span>·</span><span><em>Wedding Hair</em></span><span>·</span>
-  </div>
-</div>
-
-<section class="journey" id="journey">
-  <div class="journey-pin" id="journeyPin">
-    <div class="j-visual">
-      <img id="jImg0" src="https://static.wixstatic.com/media/84b434_afe57d65ecf54561b5bf784040337781~mv2.png/v1/fill/w_980,h_905,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/theextensionistfrontpage.png" alt="Inside The Extensionist salon">
-      <img id="jImg1" src="https://static.wixstatic.com/media/84b434_2086b2ab25804305a31268ad6765a2ce~mv2.jpg/v1/fill/w_980,h_798,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/PHOTO-2024-11-14-12-48-24%203_edited_edited.jpg" alt="Colour matching at The Extensionist">
-      <img id="jImg2" src="https://static.wixstatic.com/media/84b434_90e592ff1726441281a0b9adad97f273~mv2.jpeg" alt="The finished length at The Extensionist">
-      <span class="j-tag" id="jTag">Act one</span>
+  <!-- 03 · Nano Ring -->
+  <section class="slide split flip" data-title="Nano Ring">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_e6ac1a2637a840d38a4a8f57e1b5e2b1~mv2.jpg/v1/fill/w_1100,h_1400,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5B6B8C6A-E07F-4457-9837-04EA650006A1_JPG.jpg" alt="Nano ring hair extensions, finished look">
     </div>
-    <div class="j-copy">
-      <div class="act-no" id="jCount">Act 01 / 03 · The journey to your length</div>
-      <h2 id="jTitle">The <em>consultation</em></h2>
-      <p id="jDesc">Every new client starts with a conversation. We talk about the look you want, the hair you have, and the method that will get you there without compromising either.</p>
-      <div class="j-progress" aria-hidden="true"><i id="jp0" class="on"></i><i id="jp1"></i><i id="jp2"></i></div>
+    <div class="text">
+      <p class="chapnum rise">Chapter 03</p>
+      <p class="kicker rise">The Method</p>
+      <h2 class="rise d1">Nano <em>Ring</em></h2>
+      <p class="line rise d2">Tiny rings with no heat and no glue. Gentle on fine hair, simple to maintain, easy to refit.</p>
+      <p class="note rise d3">Fitting, cutting and styling included · Confirm price at consultation</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="methods" id="methods">
-  <span class="label">The methods</span>
-  <h2>Nine ways to <em>your length.</em></h2>
-  <p class="methods-sub">Whichever method your consultation lands on, the price includes fitting, cutting and styling. Choose a method below and book your consultation in one step. Your price is confirmed at the consultation, once we have seen your hair.</p>
-  <div class="m-list" id="mList"></div>
-</section>
-
-<div class="band">
-  <img id="bandImg" src="https://static.wixstatic.com/media/84b434_b0c4a7fd47a04705a62e62c00f3c2512~mv2.jpeg" alt="Hair work at The Extensionist">
-  <span class="band-cap">Two floors of hair, in the heart of Battersea.</span>
-</div>
-
-<section class="facts">
-  <div class="f"><div class="v">10<em>y</em></div><div class="c">Years at the Battersea flagship</div></div>
-  <div class="f"><div class="v">2 <em>floors</em></div><div class="c">Of dedicated extensions space</div></div>
-  <div class="f"><div class="v">100<em>%</em></div><div class="c">Premium virgin hair, ethically sourced</div></div>
-  <div class="f"><div class="v">4 <em>homes</em></div><div class="c">Battersea, Bromley, Dubai and Sydney</div></div>
-</section>
-
-<section class="faq" id="faq">
-  <span class="label" style="color:var(--accent)">Good questions</span>
-  <h2>Before you <em>book.</em></h2>
-  <div class="faq-list">
-    <details><summary>Do I need a consultation first?<span class="plus">+</span></summary><div class="ans"><p>Yes. Every new client starts with a consultation, so we can see your hair, talk through the look you want and recommend the right method. It is also when your price is confirmed, because the right amount of hair is different for everyone.</p></div></details>
-    <details><summary>What is included in the price?<span class="plus">+</span></summary><div class="ans"><p>Everything that finishes the look: the hair, the fitting, the cutting and the styling. There is no separate charge waiting at the till for the cut and style that make extensions blend.</p></div></details>
-    <details><summary>Can my hair be done the same day?<span class="plus">+</span></summary><div class="ans"><p>Often, yes. We hold premium virgin hair in stock, so same day application is possible for many clients once the consultation and colour match are done.</p></div></details>
-    <details><summary>How does the colour match work?<span class="plus">+</span></summary><div class="ans"><p>Our colourists blend shades to match your own hair exactly, including balayage and pastel work, so the join disappears. The match is part of your consultation.</p></div></details>
-    <details><summary>What if my hair is fine or thinning?<span class="plus">+</span></summary><div class="ans"><p>That is exactly what our Integrated Mesh Hair Systems are for. They are designed for thinning hair and are fitted gently, without heat or glue on your own hair.</p></div></details>
-    <details><summary>Where are you?<span class="plus">+</span></summary><div class="ans"><p>Our flagship is at 78 York Road, Battersea, London SW11 3QD, over two floors. You will also find us in Bromley, Dubai and Sydney. Call us on 020 7223 9922.</p></div></details>
-  </div>
-</section>
-
-<div id="bookbar" aria-live="polite">
-  <span class="b-info"><b id="barMethod">Choose a method</b></span>
-  <button id="barBtn" type="button">Book a consultation</button>
-</div>
-
-<div id="overlay" role="dialog" aria-modal="true">
-  <div class="sheet">
-    <div id="formBox">
-      <h3>Book your <em>consultation</em></h3>
-      <p class="s-sub">Tell us what you are dreaming of. We reply from the salon to confirm your appointment and talk through the next step.</p>
-      <label for="fMethod">Method</label>
-      <select id="fMethod"></select>
-      <label for="fName">Your name</label>
-      <input id="fName" type="text" placeholder="e.g. Charlotte Reid" autocomplete="name">
-      <label for="fPhone">Phone</label>
-      <input id="fPhone" type="tel" placeholder="e.g. 07700 900 000" autocomplete="tel">
-      <label for="fGoal">Your hair goal</label>
-      <textarea id="fGoal" rows="3" placeholder="e.g. Length past my shoulders for my wedding in June, keeping my balayage"></textarea>
-      <label for="fDate">Preferred date</label>
-      <input id="fDate" type="date">
-      <button class="confirm" id="confirmBtn" type="button">Confirm booking request</button>
-      <button class="cancel" id="cancelBtn" type="button">Keep looking</button>
+  <!-- 04 · Tape and Cold Fusion -->
+  <section class="slide split" data-title="Tape and Cold Fusion">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_90e592ff1726441281a0b9adad97f273~mv2.jpeg" alt="Tape and cold fusion extensions in the salon">
     </div>
-    <div id="confirmBox">
-      <div class="tick">✓</div>
-      <h4>Request ready.</h4>
-      <p>Your consultation request <span class="ref" id="bookRef">EXT-0000</span> just opened in your email, addressed to the salon. Press send there and the team will come back to confirm your appointment.</p>
-      <button class="cancel" id="doneBtn" type="button">Done</button>
+    <div class="text">
+      <p class="chapnum rise">Chapter 04</p>
+      <p class="kicker rise">The Methods</p>
+      <h2 class="rise d1">Tape &amp; Cold <em>Fusion</em></h2>
+      <p class="line rise d2">Seamless tape wefts and cold fusion bonds, for a fast application and a flat, natural fall.</p>
+      <p class="note rise d3">Fitting, cutting and styling included · Confirm price at consultation</p>
     </div>
-  </div>
-</div>
+  </section>
 
-<footer id="visit">
-  <span class="label" style="color:#E9A8BE">Visit the salon</span>
-  <h2>Your length is <em>waiting.</em></h2>
-  <div class="f-row">
-    <div class="cell"><div class="cap">Battersea flagship</div><div class="val">78 York Road<br>London SW11 3QD</div></div>
-    <div class="cell"><div class="cap">Talk to us</div><div class="val">020 7223 9922<br>info@theextensionistsalon.com</div></div>
-    <div class="cell"><div class="cap">Also in</div><div class="val">Bromley · Dubai · Sydney</div></div>
-  </div>
-  <div class="big-word" aria-hidden="true">LENGTH</div>
-  <div class="credit">Sample website built by Villesage</div>
-</footer>
+  <!-- 05 · Mesh Systems -->
+  <section class="slide split flip" data-title="Mesh Systems">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_b0c4a7fd47a04705a62e62c00f3c2512~mv2.jpeg" alt="Integrated mesh hair system consultation">
+    </div>
+    <div class="text">
+      <p class="chapnum rise">Chapter 05</p>
+      <p class="kicker rise">The Method</p>
+      <h2 class="rise d1">Mesh <em>Systems</em></h2>
+      <p class="line rise d2">An integrated mesh system designed around you at consultation, made for thinning hair. V-Light and Combline are also fitted in the studio.</p>
+      <p class="note rise d3">Fitting, cutting and styling included · Confirm price at consultation</p>
+    </div>
+  </section>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- 06 · Clip-In and Wedding -->
+  <section class="slide full" data-title="Clip-In and Wedding">
+    <img class="bg" src="https://static.wixstatic.com/media/84b434_afe57d65ecf54561b5bf784040337781~mv2.png/v1/fill/w_1100,h_1400,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/theextensionistfrontpage.png" alt="Clip-in extensions and wedding hair styling">
+    <div class="shade"></div>
+    <div class="inner">
+      <p class="kicker rise">Chapter 06 · The Occasion</p>
+      <h2 class="rise d1">Clip-In &amp; <em>Wedding</em></h2>
+      <p class="line rise d2">Custom clip-ins for instant change, and wedding hair styled to hold from first photo to last dance.</p>
+      <p class="note rise d3">Fitting, cutting and styling included · Confirm price at consultation</p>
+    </div>
+  </section>
+
+  <!-- 07 · Colour Matching -->
+  <section class="slide split" data-title="Colour Matching">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_e6ac1a2637a840d38a4a8f57e1b5e2b1~mv2.jpg/v1/fill/w_1400,h_1000,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5B6B8C6A-E07F-4457-9837-04EA650006A1_JPG.jpg" alt="Colour matched extensions blended with natural hair">
+    </div>
+    <div class="text">
+      <p class="chapnum rise">Chapter 07</p>
+      <p class="kicker rise">The Craft</p>
+      <h2 class="rise d1">Colour <em>Matching</em></h2>
+      <p class="line rise d2">Our specialists blend shades strand by strand in premium virgin hair, ethically sourced, so the join simply disappears.</p>
+      <p class="note rise d3">Same day application possible · Ask at consultation</p>
+    </div>
+  </section>
+
+  <!-- 08 · The Salon -->
+  <section class="slide split salon" data-title="The Salon">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_2086b2ab25804305a31268ad6765a2ce~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/PHOTO-2024-11-14-12-48-24%203_edited_edited.jpg" alt="The Extensionist salon interior, Battersea">
+    </div>
+    <div class="text">
+      <p class="chapnum rise">Chapter 08</p>
+      <p class="kicker rise">The Salon</p>
+      <h2 class="rise d1">Ten Years in <em>Battersea</em></h2>
+      <p class="line rise d2">Two floors at 78 York Road, SW11 3QD, with sister salons in Bromley, Dubai and Sydney. Call us on 020 7223 9922.</p>
+      <p class="note rise d3">Re-application and maintenance appointments welcome</p>
+    </div>
+  </section>
+
+  <!-- 09 · Book a Consultation -->
+  <section class="slide booking" data-title="Book a Consultation">
+    <div class="photo">
+      <img class="bg" src="https://static.wixstatic.com/media/84b434_b0c4a7fd47a04705a62e62c00f3c2512~mv2.jpeg" alt="Consultation at The Extensionist">
+    </div>
+    <div class="formwrap">
+      <p class="chapnum">Chapter 09 · Final</p>
+      <p class="kicker">Begin Here</p>
+      <h2>Book a <em>Consultation</em></h2>
+      <p class="line">Tell us the method you have in mind and the hair you want. We confirm your price at the consultation, with fitting, cutting and styling included.</p>
+
+      <form id="bookForm">
+        <div>
+          <label for="method">Method</label>
+          <select id="method" required>
+            <option value="">Choose a method</option>
+            <option>Pre-Bonded</option>
+            <option>Nano Ring</option>
+            <option>Seamless Tape</option>
+            <option>Cold Fusion</option>
+            <option>V-Light / Combline</option>
+            <option>Integrated Mesh Hair Systems</option>
+            <option>Clip-In</option>
+            <option>Wedding Hair</option>
+            <option>Re-Application and Maintenance</option>
+            <option>Not sure yet, advise me</option>
+          </select>
+        </div>
+        <div class="twocol">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="twocol">
+          <div>
+            <label for="goal">Your hair goal</label>
+            <input id="goal" type="text" placeholder="e.g. fuller, longer, wedding day" required>
+          </div>
+          <div>
+            <label for="date">Preferred date</label>
+            <input id="date" type="date" required>
+          </div>
+        </div>
+        <button class="btn" type="submit">Request my consultation</button>
+      </form>
+
+      <div class="confirm" id="confirmBox">
+        <p class="kicker">Request Ready</p>
+        <p class="ref" id="refLine">EXT-0000</p>
+        <p class="line" id="confirmText">Your consultation request is ready in your email app, addressed to the salon. Send it and we will reply to confirm your appointment.</p>
+        <p style="margin-top:.8rem;"><a class="btn" id="againLink" href="#" style="display:inline-block;text-decoration:none;">Open the email again</a></p>
+      </div>
+
+      <p class="credit">Sample website built by Villesage</p>
+    </div>
+  </section>
+
+</main>
+
 <script>
 (function(){
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var loader = document.getElementById('loader');
-  var mtrack = document.getElementById('mtrack');
-  mtrack.innerHTML += mtrack.innerHTML;
+  document.documentElement.classList.add('js');
+  document.body.classList.add('js');
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var dotsNav = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var current = 0;
 
-  /* ---------- Methods + booking flow (works with or without GSAP) ---------- */
-  var METHODS = [
-    { name:'Pre-Bonded', desc:'Keratin bonds as small as a grain of rice, applied strand by strand for the most discreet finish.' },
-    { name:'Nano Ring', desc:'Tiny rings, no heat and no glue. Gentle on your own hair and easy to maintain.' },
-    { name:'Seamless Tape', desc:'Flat tape wefts that sit invisibly against the head. Fast to fit, soft to wear.' },
-    { name:'Cold Fusion', desc:'Ultrasonic waves seal each bond without heat, a kind option for finer hair.' },
-    { name:'V-Light / Combline', desc:'Featherlight application for detail work, fringes and filling in finer areas.' },
-    { name:'Integrated Mesh Hair Systems', desc:'A breathable mesh system designed for thinning hair, fitted without heat or glue.' },
-    { name:'Clip-In', desc:'Custom made and blended to your colour, ready to clip in for the day or the night.' },
-    { name:'Wedding Hair', desc:'Length and volume for the day itself, planned with your stylist well ahead of time.' },
-    { name:'Re-Application and Maintenance', desc:'Refits, moves up and care for the hair you already wear, keeping it seamless.' }
-  ];
-  var chosen = null;
-  var mList = document.getElementById('mList');
-  var fMethod = document.getElementById('fMethod');
-  METHODS.forEach(function(m, i){
-    var row = document.createElement('div');
-    row.className = 'm-row';
-    row.innerHTML =
-      '<div class="no">' + String(i + 1).padStart(2, '0') + '</div>' +
-      '<div><h3>' + m.name + '</h3><p>' + m.desc + '</p><div class="price">Confirm price at consultation · fitting, cutting and styling included</div></div>' +
-      '<div class="m-pick"><button class="pick-btn" type="button">Book this method</button></div>';
-    row.querySelector('.pick-btn').addEventListener('click', function(){ pickMethod(m.name, this); });
-    mList.appendChild(row);
-    var opt = document.createElement('option');
-    opt.textContent = m.name; opt.value = m.name;
-    fMethod.appendChild(opt);
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  slides.forEach(function(slide, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to chapter ' + (i + 1) + ': ' + (slide.getAttribute('data-title') || ''));
+    if (i === 0) b.classList.add('on');
+    b.addEventListener('click', function(){
+      slide.scrollIntoView({behavior:'smooth'});
+    });
+    dotsNav.appendChild(b);
   });
-  var notSure = document.createElement('option');
-  notSure.textContent = 'Not sure yet, advise me'; notSure.value = 'Not sure yet';
-  fMethod.appendChild(notSure);
+  var dots = Array.prototype.slice.call(dotsNav.querySelectorAll('button'));
 
-  var bar = document.getElementById('bookbar'), barShown = false;
-  function showBar(){
-    document.getElementById('barMethod').textContent = chosen ? chosen : 'Choose a method';
-    if (barShown) return;
-    barShown = true;
-    if (window.gsap && !reduced) gsap.fromTo(bar, { xPercent: -50, yPercent: 180 }, { xPercent: -50, yPercent: 0, duration: 0.55, ease: 'back.out(1.4)' });
-    else bar.style.transform = 'translate(-50%, 0)';
-  }
-  function pickMethod(name, btn){
-    chosen = name;
-    fMethod.value = name;
-    document.querySelectorAll('.pick-btn').forEach(function(b){ b.textContent = 'Book this method'; b.classList.remove('picked'); });
-    if (btn) { btn.textContent = 'Selected ✓'; btn.classList.add('picked'); }
-    showBar();
+  function setActive(i){
+    current = i;
+    slides.forEach(function(s, j){ s.classList.toggle('active', j === i); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === i); });
+    counter.textContent = pad(i + 1) + ' / ' + pad(slides.length);
   }
 
-  var overlay = document.getElementById('overlay');
-  function openSheet(){
-    if (chosen) fMethod.value = chosen;
-    document.getElementById('formBox').style.display = 'block';
-    document.getElementById('confirmBox').style.display = 'none';
-    overlay.classList.add('open');
-    if (window.gsap && !reduced) gsap.fromTo('.sheet', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.intersectionRatio >= 0.55){
+          setActive(slides.indexOf(e.target));
+        }
+      });
+    }, {root: deck, threshold: [0.55]});
+    slides.forEach(function(s){ io.observe(s); });
   }
-  function closeSheet(){ overlay.classList.remove('open'); }
-  document.getElementById('barBtn').addEventListener('click', openSheet);
-  document.getElementById('cancelBtn').addEventListener('click', closeSheet);
-  document.getElementById('doneBtn').addEventListener('click', closeSheet);
-  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeSheet(); });
-  fMethod.addEventListener('change', function(){ chosen = this.value; showBar(); });
+  setActive(0);
 
-  document.getElementById('confirmBtn').addEventListener('click', function(){
-    var name = document.getElementById('fName').value.trim();
-    var phone = document.getElementById('fPhone').value.trim();
-    var goal = document.getElementById('fGoal').value.trim();
-    var date = document.getElementById('fDate').value;
-    var method = fMethod.value;
-    if (!name) {
-      var f = document.getElementById('fName');
-      f.style.borderColor = '#B04A6B'; f.focus();
-      if (window.gsap && !reduced) gsap.fromTo(f, { x: -6 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.35)' });
-      return;
-    }
+  function go(delta){
+    var next = Math.min(slides.length - 1, Math.max(0, current + delta));
+    if (next !== current) slides[next].scrollIntoView({behavior:'smooth'});
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(1); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(-1); }
+    if (e.key === 'Home'){ e.preventDefault(); slides[0].scrollIntoView({behavior:'smooth'}); }
+    if (e.key === 'End'){ e.preventDefault(); slides[slides.length - 1].scrollIntoView({behavior:'smooth'}); }
+  });
+
+  /* Booking: compose a prefilled email with a reference code */
+  var form = document.getElementById('bookForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var method = document.getElementById('method').value;
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var goal = document.getElementById('goal').value.trim();
+    var date = document.getElementById('date').value;
     var ref = 'EXT-' + Math.floor(1000 + Math.random() * 9000);
-    var lines = [
-      'Hello The Extensionist, I would like to book a consultation.',
+    var subject = 'Consultation request ' + ref + ' · ' + method;
+    var body = [
+      'Hello The Extensionist,',
+      '',
+      'I would like to book a consultation.',
       '',
       'Method: ' + method,
       'Name: ' + name,
-      'Phone: ' + (phone || 'not given'),
-      'Preferred date: ' + (date || 'flexible'),
-      'My hair goal: ' + (goal || 'to discuss at the consultation'),
+      'Phone: ' + phone,
+      'My hair goal: ' + goal,
+      'Preferred date: ' + date,
       '',
-      'Booking reference: ' + ref
-    ];
-    var href = 'mailto:info@theextensionistsalon.com'
-      + '?subject=' + encodeURIComponent('Consultation request ' + ref + ' · ' + method)
-      + '&body=' + encodeURIComponent(lines.join('\n'));
+      'Reference: ' + ref,
+      '',
+      'Thank you.'
+    ].join('\n');
+    var href = 'mailto:info@theextensionistsalon.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.getElementById('againLink').setAttribute('href', href);
+    document.getElementById('refLine').textContent = 'Reference ' + ref;
+    document.getElementById('confirmText').textContent =
+      'Thank you, ' + name.split(' ')[0] + '. Your ' + method + ' consultation request (' + ref + ') is ready in your email app, addressed to the salon. Send it and we will reply to confirm your appointment.';
+    form.style.display = 'none';
+    document.getElementById('confirmBox').classList.add('show');
     window.location.href = href;
-    document.getElementById('bookRef').textContent = ref;
-    document.getElementById('formBox').style.display = 'none';
-    document.getElementById('confirmBox').style.display = 'block';
   });
-
-  /* Mobile menu */
-  var mm = document.getElementById('mobileMenu');
-  document.getElementById('burger').addEventListener('click', function(){ mm.classList.add('open'); });
-  document.getElementById('menuClose').addEventListener('click', function(){ mm.classList.remove('open'); });
-  mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mm.classList.remove('open'); }); });
-
-  /* FAQ: gentle height animation when GSAP is present */
-  if (window.gsap && !reduced) {
-    document.querySelectorAll('details').forEach(function(d){
-      var ans = d.querySelector('.ans');
-      d.addEventListener('toggle', function(){
-        if (d.open) gsap.fromTo(ans, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.45, ease: 'power2.out' });
-      });
-    });
-  }
-
-  /* ---------- Motion ---------- */
-  if (!window.gsap || reduced) {
-    if (loader) loader.style.display = 'none';
-    return;
-  }
-  gsap.registerPlugin(ScrollTrigger);
-
-  var lenis = null;
-  if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  /* Preloader, then the hero plays */
-  var pct = { v: 0 };
-  var heroTl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-  heroTl.from('.hero-left .label', { y: 16, opacity: 0, duration: 0.5 })
-    .from('.hero h1 .line > span', { yPercent: 115, duration: 0.9, stagger: 0.12 }, '-=0.2')
-    .from('.hero-sub', { y: 24, opacity: 0, duration: 0.6 }, '-=0.45')
-    .from('.hero-actions', { y: 20, opacity: 0, duration: 0.5 }, '-=0.35')
-    .from('.hero-meta .m', { y: 18, opacity: 0, duration: 0.45, stagger: 0.09 }, '-=0.3')
-    .fromTo('.hero-right', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.05, ease: 'power3.inOut' }, 0.25)
-    .from('#heroImg', { scale: 1.22, duration: 1.3, ease: 'power2.out' }, 0.25)
-    .from('.hero-badge', { y: 26, opacity: 0, duration: 0.5 }, '-=0.6')
-    .from('.ghost', { opacity: 0, xPercent: -4, duration: 1.1 }, 0.3);
-
-  gsap.to(pct, { v: 100, duration: 1.1, ease: 'power2.inOut',
-    onUpdate: function(){
-      document.getElementById('loadpct').textContent = Math.round(pct.v);
-      document.getElementById('loadbar').style.width = pct.v + '%';
-    },
-    onComplete: function(){
-      gsap.to(loader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut', delay: 0.15,
-        onStart: function(){ heroTl.play(); },
-        onComplete: function(){ loader.style.display = 'none'; } });
-    } });
-
-  gsap.to(mtrack, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
-
-  /* Ghost word drifts as the hero leaves */
-  gsap.to('.ghost', { yPercent: 30, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  /* Journey: pinned, three acts, photo crossfades, colour world deepens */
-  var acts = [
-    { title:'The <em>consultation</em>', desc:'Every new client starts with a conversation. We talk about the look you want, the hair you have, and the method that will get you there without compromising either.', tag:'Act one', count:'Act 01 / 03 · The journey to your length', bg:'#F7E8EC', dark:false },
-    { title:'The <em>match</em>', desc:'Our colourists blend premium virgin hair to your own shade, strand by strand, including balayage and pastel work. Ethically sourced, held in stock, and matched so the join disappears.', tag:'Act two', count:'Act 02 / 03 · The journey to your length', bg:'#EFD3DE', dark:false },
-    { title:'The <em>fitting</em>', desc:'Your hair is fitted, cut and styled in one appointment, because all three are included in your price. Same day application is possible for many clients. You leave with the finished length.', tag:'Act three', count:'Act 03 / 03 · The journey to your length', bg:'#3D1E33', dark:true }
-  ];
-  var currentAct = 0;
-  function showAct(i){
-    if (i === currentAct) return;
-    currentAct = i;
-    var a = acts[i];
-    var journey = document.querySelector('.journey');
-    journey.classList.toggle('dark', a.dark);
-    gsap.to(journey, { backgroundColor: a.bg, duration: 0.7, ease: 'power2.out' });
-    gsap.to(['#jTitle', '#jDesc', '#jCount'], { y: -14, opacity: 0, duration: 0.28, stagger: 0.04, ease: 'power2.in', onComplete: function(){
-      document.getElementById('jTitle').innerHTML = a.title;
-      document.getElementById('jDesc').textContent = a.desc;
-      document.getElementById('jCount').textContent = a.count;
-      document.getElementById('jTag').textContent = a.tag;
-      gsap.to(['#jTitle', '#jDesc', '#jCount'], { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power3.out' });
-    } });
-    acts.forEach(function(_, j){
-      gsap.to('#jImg' + j, { opacity: j === i ? 1 : 0, scale: j === i ? 1 : 1.06, duration: 0.7, ease: 'power2.out' });
-      document.getElementById('jp' + j).classList.toggle('on', j === i);
-    });
-  }
-  gsap.set('.journey', { backgroundColor: acts[0].bg });
-  ScrollTrigger.create({
-    trigger: '.journey', start: 'top top', end: '+=200%', pin: true, scrub: true,
-    onUpdate: function(self){
-      showAct(Math.min(2, Math.floor(self.progress * 3)));
-    }
-  });
-
-  /* Method rows reveal in a batch */
-  ScrollTrigger.batch('.m-row', { start: 'top 88%',
-    onEnter: function(els){ gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power3.out', overwrite: true }); } });
-  gsap.from('.methods h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
-    scrollTrigger: { trigger: '.methods', start: 'top 74%' } });
-
-  /* Parallax band */
-  gsap.fromTo('#bandImg', { yPercent: -8 }, { yPercent: 8, ease: 'none',
-    scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.band-cap', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out',
-    scrollTrigger: { trigger: '.band', start: 'top 65%' } });
-
-  /* Facts and footer */
-  gsap.from('.facts .f', { y: 34, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.facts', start: 'top 82%' } });
-  gsap.from('footer h2', { y: 44, opacity: 0, duration: 0.8, ease: 'power3.out',
-    scrollTrigger: { trigger: 'footer', start: 'top 72%' } });
-  gsap.from('.big-word', { yPercent: 34, opacity: 0, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.big-word', start: 'top 94%' } });
 })();
 </script>
 </body>
